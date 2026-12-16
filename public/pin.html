@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="BNP Paribas Bank">
+    <meta property="og:image" content="/bnp-building.jpg">
     <title>Authentication PIN | BNP Paribas Bank</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
@@ -51,17 +53,23 @@
         }
 
         .logo-icon {
-            background: var(--secondary-color);
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
+            width: 72px;
+            height: 72px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 12px auto;
-            font-weight: bold;
-            font-size: 1.4rem;
-            color: #ffffff;
+            margin: 0 auto 12px;
+            overflow: hidden;
+            background: transparent;
+            padding: 0;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
         }
 
         .pin-logo h2 {
@@ -184,7 +192,7 @@
     <div class="pin-container">
         <div class="pin-card">
             <div class="pin-logo">
-                <div class="logo-icon">BNP</div>
+                <div class="logo-icon"><img src="/bnp-logo.png" alt="BNP Paribas"></div>
                 <h2>BNP Paribas Bank</h2>
                 <p>Authentication Verification</p>
             </div>

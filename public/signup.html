@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="BNP Paribas Bank">
+    <meta property="og:image" content="/bnp-building.jpg">
     <title>Open Account | BNP Paribas Bank</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -57,16 +59,23 @@
         }
 
         .logo-icon {
-            background-color: var(--secondary-color);
-            color: #ffffff;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
+            width: 72px;
+            height: 72px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
-            font-size: 1.1rem;
+            margin: 0 auto 12px;
+            overflow: hidden;
+            background: transparent;
+            padding: 0;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
         }
 
         .logo-text h2 {
@@ -304,7 +313,7 @@
     <!-- ================= HEADER ================= -->
     <header class="header">
         <div class="logo">
-            <div class="logo-icon">BNP</div>
+            <div class="logo-icon"><img src="/bnp-logo.png" alt="BNP Paribas"></div>
             <div class="logo-text">
                 <h2>Sheyrove Financial</h2>
                 <small>Trust Banking</small>
