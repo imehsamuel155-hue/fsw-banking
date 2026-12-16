@@ -28,7 +28,7 @@
             max-width: 100%;
         }
     </style>
-    <title>My Bank Cards | First Smart Wave Banking</title>
+    <title>My Bank Cards | BNP Paribas Bank</title>
     <!-- FontAwesome CDN for Icons (Back Arrow, Chip, Wifi, Credit Card) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -48,7 +48,7 @@
 
         /* --- Header Styling --- */
         .dashboard-header {
-            background: #071a52;
+            background: #14532d;
             padding: 18px 30px;
             display: flex;
             align-items: center;
@@ -128,7 +128,7 @@
 
         /* Card Colors */
         .savings-card {
-            background: linear-gradient(135deg, #071a52, #0b63ce);
+            background: linear-gradient(135deg, #14532d, #15803d);
         }
 
         .current-card {
@@ -276,7 +276,7 @@
             position: fixed;
             right: 25px;
             bottom: 25px;
-            background: #071a52;
+            background: #14532d;
             color: #fff;
             padding: 12px 18px;
             border-radius: 999px;
@@ -292,7 +292,7 @@
         }
 
         .customer-service:hover {
-            background: #0b63ce;
+            background: #15803d;
             transform: translateY(-2px);
         }
 
@@ -312,7 +312,7 @@
         }
 
         .popup-header {
-            background: #071a52;
+            background: #14532d;
             color: #fff;
             padding: 15px 20px;
             display: flex;
@@ -348,7 +348,7 @@
         }
 
         .support {
-            background: #071a52;
+            background: #14532d;
             color: #fff;
         }
 
@@ -376,7 +376,7 @@
 
         .popup-footer button {
             width: 46px;
-            background: #0b63ce;
+            background: #15803d;
             color: #fff;
             border: none;
             border-radius: 8px;
@@ -385,7 +385,7 @@
         }
 
         .popup-footer label {
-            color: #071a52;
+            color: #14532d;
             flex-shrink: 0;
         }
     </style>
@@ -411,7 +411,7 @@
         <div class="bank-card savings-card">
             <div class="card-top">
                 <div class="bank-name">
-                    First Smart Wave Banking
+                    BNP Paribas Bank
                 </div>
                 <i class="fas fa-credit-card"></i>
             </div>
@@ -423,17 +423,17 @@
                 </div>
             </div>
 
-            <h2>**** **** **** ----</h2>
+            <h2>**** **** **** &nbsp;&nbsp;&nbsp;&nbsp;</h2>
 
             <div class="card-bottom">
                 <div>
                     <small>Card Holder</small>
-                    <p>—</p>
+                    <p></p>
                 </div>
 
                 <div>
                     <small>Expiry</small>
-                    <p>—</p>
+                    <p></p>
                 </div>
 
                 <div class="card-brand">
@@ -450,7 +450,7 @@
         <div class="bank-card current-card">
             <div class="card-top">
                 <div class="bank-name">
-                    First Smart Wave Banking
+                    BNP Paribas Bank
                 </div>
                 <i class="fas fa-credit-card"></i>
             </div>
@@ -462,17 +462,17 @@
                 </div>
             </div>
 
-            <h2>**** **** **** ----</h2>
+            <h2>**** **** **** &nbsp;&nbsp;&nbsp;&nbsp;</h2>
 
             <div class="card-bottom">
                 <div>
                     <small>Card Holder</small>
-                    <p>—</p>
+                    <p></p>
                 </div>
 
                 <div>
                     <small>Expiry</small>
-                    <p>—</p>
+                    <p></p>
                 </div>
 
                 <div class="card-brand">
@@ -486,6 +486,34 @@
         </div>
 
     </section>
+
+    <script>
+        (function () {
+            try {
+                var id = localStorage.getItem('fsw_user_id');
+                var raw = sessionStorage.getItem('fsw_user') || localStorage.getItem('fsw_user');
+                if (!id || !raw) return;
+                var u = JSON.parse(raw);
+                if (!u || !u._id || String(u._id) !== String(id)) return;
+                var last4 = String(u.accountNumber || '').replace(/\D/g, '').slice(-4) || '0000';
+                var name = u.name || '';
+                var cards = (u.cards && u.cards.length) ? u.cards : [
+                    { number: '**** **** **** ' + last4, holder: name, expiry: '12/28' },
+                    { number: '**** **** **** ' + last4, holder: name, expiry: '12/28' }
+                ];
+                document.querySelectorAll('.bank-card').forEach(function (cardEl, i) {
+                    var data = cards[i] || cards[0] || {};
+                    var h2 = cardEl.querySelector('h2');
+                    var divs = cardEl.querySelectorAll('.card-bottom > div');
+                    var num = (data.number && String(data.number).indexOf('----') < 0) ? data.number : ('**** **** **** ' + last4);
+                    if (h2) h2.textContent = num;
+                    if (divs[0]) { var p = divs[0].querySelector('p'); if (p) p.textContent = data.holder || name; }
+                    if (divs[1]) { var p = divs[1].querySelector('p'); if (p) p.textContent = data.expiry || '12/28'; }
+                });
+            } catch (e) { }
+        })();
+    </script>
+
     <div class="customer-service" id="customerService">
         <i class="fas fa-headset"></i>
         <span>Customer Service</span>
@@ -497,7 +525,7 @@
             <button id="closeChat"><i class="fas fa-times"></i></button>
         </div>
         <div class="popup-body" id="chatMessages">
-            <div class="message support">Hello 👋<br>Welcome to First Smart Wave Banking.</div>
+            <div class="message support">Hello 👋<br>Welcome to BNP Paribas Bank.</div>
             <div class="message support">How may we assist you today?</div>
         </div>
         <div class="popup-footer">
@@ -513,6 +541,7 @@
     <script src="/fsw-shared.js"></script>
     <script>if (!fswRequireAuth()) { }</script>
     <script>
+        try { if (typeof fswEarlyHydrate === "function") fswEarlyHydrate(); } catch (e) { }
         fswApplyCards();
         (function () {
             const el = document.getElementById('customerService') || document.getElementById('customerIcon');

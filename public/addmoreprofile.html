@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Profile | First Smart Wave Banking</title>
+    <title>Add Profile | BNP Paribas Bank</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
         * {
@@ -20,7 +20,7 @@
         }
 
         .top {
-            background: #071a52;
+            background: #14532d;
             color: #fff;
             padding: 14px 16px;
             display: flex;
@@ -42,7 +42,7 @@
 
         h1 {
             font-size: 22px;
-            color: #071a52;
+            color: #14532d;
             margin-bottom: 6px;
         }
 
@@ -63,7 +63,7 @@
 
         .card h2 {
             font-size: 15px;
-            color: #071a52;
+            color: #14532d;
             margin-bottom: 12px;
             border-bottom: 1px solid #eef1f6;
             padding-bottom: 8px;
@@ -104,7 +104,7 @@
 
         .amt .sym {
             font-weight: 700;
-            color: #071a52;
+            color: #14532d;
             min-width: 22px;
             text-align: center;
             font-size: 16px;
@@ -129,7 +129,7 @@
             padding: 14px;
             border: none;
             border-radius: 10px;
-            background: #0b63ce;
+            background: #15803d;
             color: #fff;
             font-weight: 600;
             font-size: 15px;
@@ -172,7 +172,7 @@
         .bill-box h4 {
             font-size: 13px;
             margin-bottom: 8px;
-            color: #071a52;
+            color: #14532d;
         }
 
         .hint {
@@ -197,8 +197,7 @@
     <div class="wrap">
         <h1>Create customer profile</h1>
         <p class="sub">Fill profile, cards, login, currency, bills, and Emergency Reserve. After admin
-            <strong>Approves</strong>, this account’s details show when they log in.
-        </p>
+            <strong>Approves</strong>, this account’s details show when they log in.</p>
         <form id="profileForm">
 
             <!-- PROFILE & ACCOUNT -->
@@ -327,7 +326,7 @@
                             <span style="font-family:monospace;font-weight:700;letter-spacing:1px;color:#445;">**** ****
                                 ****</span>
                             <input name="cardLast4_1" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required
-                                placeholder=""
+                                placeholder="1234"
                                 style="max-width:100px;font-family:monospace;font-weight:700;letter-spacing:2px;">
                         </div>
                     </div>
@@ -336,7 +335,7 @@
                             <span style="font-family:monospace;font-weight:700;letter-spacing:1px;color:#445;">**** ****
                                 ****</span>
                             <input name="cardLast4_2" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required
-                                placeholder=""
+                                placeholder="5678"
                                 style="max-width:100px;font-family:monospace;font-weight:700;letter-spacing:2px;">
                         </div>
                     </div>
@@ -358,12 +357,12 @@
                             minlength="4" autocomplete="new-password"></div>
 
                     <div class="field"><label>Login PIN (4 digits) *</label><input name="loginPin" inputmode="numeric"
-                            pattern="[0-9]{4}" maxlength="4" required placeholder="e.g. " value=""></div>
+                            pattern="[0-9]{4}" maxlength="4" required placeholder="e.g. 5566" value="5566"></div>
                     <div class="field"><label>Transfer PIN (4 digits) *</label><input name="transferPin"
-                            inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="e.g. " value="">
-                    </div>
+                            inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="e.g. 7766"
+                            value="7766"></div>
                     <div class="field"><label>Tax code (4 digits) *</label><input name="taxCodePin" inputmode="numeric"
-                            pattern="[0-9]{4}" maxlength="4" required placeholder="e.g. " value=""></div>
+                            pattern="[0-9]{4}" maxlength="4" required placeholder="e.g. 8659" value="8659"></div>
                     <p class="hint">These are unique to this account. After approval they are used on login / transfers.
                         Admin can see them for this account.</p>
 
@@ -479,7 +478,7 @@
                     </div>
                     <div class="field">
                         <label>Progress (auto)</label>
-                        <div style="padding:11px 12px;background:#f1f5f9;border-radius:8px;font-weight:700;color:#071a52;"
+                        <div style="padding:11px 12px;background:#f1f5f9;border-radius:8px;font-weight:700;color:#14532d;"
                             id="emergencyPctShow">0%</div>
                         <input type="hidden" name="emergencyPct" value="0">
                     </div>
@@ -500,7 +499,7 @@
                     </div>
                     <div class="field">
                         <label>Progress (auto)</label>
-                        <div style="padding:11px 12px;background:#f1f5f9;border-radius:8px;font-weight:700;color:#071a52;"
+                        <div style="padding:11px 12px;background:#f1f5f9;border-radius:8px;font-weight:700;color:#14532d;"
                             id="investmentPctShow">0%</div>
                         <input type="hidden" name="investmentPct" value="0">
                     </div>
@@ -552,7 +551,7 @@
             try {
                 if (typeof FSW_API_BASE === 'string' && FSW_API_BASE.indexOf('http') === 0) return FSW_API_BASE;
             } catch (e) { }
-            return 'https://fsw-banking-1-ypds.onrender.com/api';
+            return 'https://fsw-banking-1.onrender.com/api';
         }
 
         var form = document.getElementById('profileForm');

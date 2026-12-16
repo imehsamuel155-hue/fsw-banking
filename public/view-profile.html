@@ -29,7 +29,6 @@
             max-width: 100%;
         }
 
-
         #profileContent {
             transition: opacity .2s;
         }
@@ -47,7 +46,7 @@
         .profile-top-card,
         .user-info-card {
             background: #ffffff !important;
-            color: #0f172a !important;
+            color: #14532d !important;
         }
 
         .profile-header h1,
@@ -57,7 +56,7 @@
         .user-info-card h1,
         .user-info-card h2,
         .profile-name {
-            color: #0f172a !important;
+            color: #14532d !important;
         }
 
         .profile-header small,
@@ -73,7 +72,7 @@
         .profile-details label,
         .info-row label,
         .detail-item span:first-child {
-            color: #0b63ce !important;
+            color: #15803d !important;
             font-weight: 600;
         }
 
@@ -82,17 +81,17 @@
         .profile-details p,
         .detail-item p,
         .info-row p {
-            color: #0f172a !important;
+            color: #14532d !important;
         }
 
         .profile-details,
         .info-card,
         .detail-card {
             background: #ffffff !important;
-            color: #0f172a !important;
+            color: #14532d !important;
         }
     </style>
-    <title>My Profile | First Smart Wave Banking</title>
+    <title>My Profile | BNP Paribas Bank</title>
 
     <!-- FontAwesome CDN for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -124,7 +123,7 @@
             padding: 18px 30px;
             display: flex;
             align-items: center;
-            color: #0f172a;
+            color: #14532d;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
@@ -135,7 +134,7 @@
         }
 
         .back-btn {
-            color: #0b63ce;
+            color: #15803d;
             font-size: 22px;
             text-decoration: none;
             transition: all 0.3s ease;
@@ -145,7 +144,7 @@
         }
 
         .back-btn:hover {
-            color: #071a52;
+            color: #14532d;
             transform: translateX(-4px);
         }
 
@@ -178,7 +177,7 @@
         .profile-top {
             background: transparent;
             border-bottom: 1px solid #e8eef5;
-            color: #0f172a;
+            color: #14532d;
             text-align: center;
             padding: 28px 12px 20px;
             display: flex;
@@ -226,13 +225,13 @@
         }
 
         .detail span {
-            color: #0b63ce;
+            color: #15803d;
             font-size: 16px;
             font-weight: 600;
         }
 
         .detail strong {
-            color: #0f172a;
+            color: #14532d;
             font-size: 16px;
             text-align: right;
             word-break: break-word;
@@ -240,7 +239,7 @@
 
         .status-active {
             background: #dbeafe;
-            color: #1d4ed8;
+            color: #15803d;
             padding: 3px 10px;
             border-radius: 20px;
         }
@@ -295,7 +294,7 @@
         }
 
         .profile-actions button:hover {
-            background: #0b63ce;
+            background: #15803d;
             transform: translateY(-2px);
         }
 
@@ -388,7 +387,7 @@
         }
 
         .popup-footer input:focus {
-            border-color: #0b63ce;
+            border-color: #15803d;
         }
 
         .popup-footer button {
@@ -402,7 +401,7 @@
         }
 
         .popup-footer button:hover {
-            background: #0b63ce;
+            background: #15803d;
         }
 
         /* ======================================
@@ -447,6 +446,7 @@
                 width: 100%;
             }
         }
+
 
         #profileContent {
             transition: opacity .2s;
@@ -563,7 +563,7 @@
 
         <div class="popup-body">
             <div class="message support">
-                Hello 👋 Welcome to First Smart Wave Banking.
+                Hello 👋 Welcome to BNP Paribas Bank.
             </div>
             <div class="message support">
                 How may we assist you today?
@@ -596,13 +596,44 @@
     </div><!-- /profileContent -->
     <!-- Dashboard Footer -->
     <footer class="dashboard-footer">
-        <p>© First Smart Wave Banking. All Rights Reserved.</p>
+        <p>© BNP Paribas Bank. All Rights Reserved.</p>
     </footer>
 
     <!-- JavaScript Logic -->
+
+    <script>
+        (function () {
+            try {
+                var id = localStorage.getItem('fsw_user_id');
+                var raw = sessionStorage.getItem('fsw_user') || localStorage.getItem('fsw_user');
+                if (!id || !raw) return;
+                var u = JSON.parse(raw);
+                if (!u || !u._id || String(u._id) !== String(id)) return;
+                var map = { profileName: 'name', accountNumber: 'accountNumber', email: 'email', phone: 'phone', gender: 'gender', dob: 'dob', country: 'nationality', address: 'address', accountType: 'accountType', branch: 'branch', dateOpened: 'dateOpened' };
+                Object.keys(map).forEach(function (elId) {
+                    var el = document.getElementById(elId);
+                    if (el) el.textContent = u[map[elId]] || '';
+                });
+                var bal = document.getElementById('balance');
+                if (bal) {
+                    var syms = { USD: '$', EUR: '€', GBP: '£' };
+                    var s = syms[u.currency] || (u.currency || '€');
+                    bal.textContent = s + Number(u.balance != null ? u.balance : 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                }
+                var img = document.getElementById('profileImage');
+                if (img) {
+                    img.alt = '';
+                    if (u.profileImage) img.src = u.profileImage;
+                    else if (u.name) img.src = 'https://api.dicebear.com/7.x/initials/svg?seed=' + encodeURIComponent(u.name);
+                }
+            } catch (e) { }
+        })();
+    </script>
+
     <script src="/fsw-shared.js"></script>
     <script>if (!fswRequireAuth()) { }</script>
     <script>
+        try { if (typeof fswEarlyHydrate === "function") fswEarlyHydrate(); } catch (e) { }
         fswApplyProfile();
     </script>
     <script src="/script.js"></script>

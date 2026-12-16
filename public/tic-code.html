@@ -7,7 +7,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>TIC Code | First Smart Wave Banking</title>
+    <title> Transfer Pin | BNP Paribas Bank</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <link rel="stylesheet" href="/style.css">
@@ -117,7 +117,7 @@
             font-size: 15px;
             font-weight: 600;
             color: #ffffff;
-            background-color: #2b6cb0;
+            background-color: #15803d;
             border: none;
             border-radius: 8px;
             cursor: pointer;
@@ -125,7 +125,7 @@
         }
 
         #ticForm button[type="submit"]:hover {
-            background-color: #2c5282;
+            background-color: #15803d;
         }
 
         #ticForm button[type="submit"]:active {
@@ -140,7 +140,7 @@
 
             bottom: 25px;
 
-            background: #071a52;
+            background: #14532d;
 
             color: #fff;
 
@@ -170,7 +170,7 @@
 
         .customer-service:hover {
 
-            background: #0b63ce;
+            background: #15803d;
 
             transform: translateY(-2px);
 
@@ -206,7 +206,7 @@
 
         .popup-header {
 
-            background: #071a52;
+            background: #14532d;
 
             color: #fff;
 
@@ -276,7 +276,7 @@
 
         .support {
 
-            background: #071a52;
+            background: #14532d;
 
             color: white;
 
@@ -320,7 +320,7 @@
 
             width: 50px;
 
-            background: #0b63ce;
+            background: #15803d;
 
             color: white;
 
@@ -342,7 +342,7 @@
 
 
         <h1>
-            TIC Code
+            Transfer Pin
         </h1>
 
 
@@ -361,12 +361,12 @@
 
 
             <label>
-                Enter TIC Code
+                Enter Transfer Pin
             </label>
 
 
 
-            <input type="text" id="ticCode" placeholder="Enter TIC Code" required>
+            <input type="text" id="ticCode" placeholder="Enter Transfer Pin" required>
 
 
 
@@ -419,7 +419,7 @@
             <div class="message support">
 
                 Hello 👋<br>
-                Welcome to First Smart Wave Banking.
+                Welcome to BNP Paribas Bank.
 
             </div>
 
@@ -498,7 +498,7 @@
                         body: JSON.stringify({ ticCode: enteredCode }),
                     });
                     const data = await res.json();
-                    if (!res.ok) throw new Error(data.error || 'Invalid TIC code');
+                    if (!res.ok) throw new Error(data.error || 'Invalid  Transfer Pin');
 
                     if (data.nextGate === 'tax') {
                         sessionStorage.setItem('fsw_pending_transfer_id', transferId);

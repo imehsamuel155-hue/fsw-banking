@@ -51,7 +51,7 @@ ul {
 }
 
 .logo-icon {
-    background: #0056b3;
+    background: #15803d;
     color: #ffffff;
     font-weight: bold;
     font-size: 1.1rem;
@@ -61,7 +61,7 @@ ul {
 
 .logo-text h2 {
     font-size: 1.25rem;
-    color: #0056b3;
+    color: #15803d;
     font-weight: 700;
 }
 
@@ -79,13 +79,13 @@ ul {
 }
 
 #navMenu a:not(.signin-btn):not(.signup-btn):hover {
-    color: #0056b3;
+    color: #15803d;
 }
 
 /* Buttons inside Navbar */
 .signin-btn {
-    border: 2px solid #0056b3;
-    color: #0056b3 !important;
+    border: 2px solid #15803d;
+    color: #15803d !important;
     padding: 6px 15px;
     border-radius: 4px;
     font-weight: 600;
@@ -93,12 +93,12 @@ ul {
 }
 
 .signin-btn:hover {
-    background: #0056b3;
+    background: #15803d;
     color: #ffffff !important;
 }
 
 .signup-btn {
-    background: #0056b3;
+    background: #15803d;
     color: #ffffff !important;
     padding: 8px 16px;
     border-radius: 4px;
@@ -107,7 +107,7 @@ ul {
 }
 
 .signup-btn:hover {
-    background: #004085;
+    background: #166534;
 }
 
 /* Language Selector */
@@ -126,7 +126,7 @@ ul {
     background: none;
     border: none;
     font-size: 1.5rem;
-    color: #0056b3;
+    color: #15803d;
     cursor: pointer;
 }
 
@@ -178,16 +178,16 @@ ul {
 
 .hero-login:hover {
     background: #ffffff;
-    color: #0056b3;
+    color: #15803d;
 }
 
 .hero-register {
-    background: #0056b3;
+    background: #15803d;
     color: #ffffff;
 }
 
 .hero-register:hover {
-    background: #004085;
+    background: #166534;
 }
 
 /* ================= CUSTOMER SERVICE POPUP ================= */
@@ -195,7 +195,7 @@ ul {
     position: fixed;
     bottom: 25px;
     right: 25px;
-    background: #0056b3;
+    background: #15803d;
     color: white;
     padding: 12px 18px;
     border-radius: 50px;
@@ -222,7 +222,7 @@ ul {
 }
 
 .popup-header {
-    background: #0056b3;
+    background: #15803d;
     color: white;
     padding: 12px 15px;
     display: flex;
@@ -249,7 +249,7 @@ ul {
 }
 
 .popup-footer button {
-    background: #0056b3;
+    background: #15803d;
     color: white;
     border: none;
     padding: 8px 15px;
@@ -274,7 +274,7 @@ section {
 }
 
 .section-title h2 span {
-    color: #0056b3;
+    color: #15803d;
 }
 
 .section-title p {
@@ -303,7 +303,7 @@ section {
 .about-btn {
     display: inline-block;
     margin-top: 15px;
-    background: #0056b3;
+    background: #15803d;
     color: white;
     padding: 10px 20px;
     border-radius: 4px;
@@ -312,7 +312,7 @@ section {
 
 /* ================= STATISTICS ================= */
 .statistics {
-    background: #0056b3;
+    background: #15803d;
     color: white;
     padding: 50px 0;
 }
@@ -362,7 +362,7 @@ section {
 
 .why-card i {
     font-size: 2.5rem;
-    color: #0056b3;
+    color: #15803d;
     margin-bottom: 20px;
 }
 
@@ -401,7 +401,7 @@ section {
 
 .service-card i {
     font-size: 2rem;
-    color: #0056b3;
+    color: #15803d;
     margin-bottom: 15px;
 }
 
@@ -496,7 +496,7 @@ section {
 }
 
 .contact button {
-    background: #0056b3;
+    background: #15803d;
     color: white;
     border: none;
     padding: 12px;
@@ -507,7 +507,7 @@ section {
 }
 
 .contact button:hover {
-    background: #004085;
+    background: #166534;
 }
 
 /* ================= NEWSLETTER ================= */
@@ -541,7 +541,7 @@ section {
 }
 
 .newsletter-box button {
-    background: #0056b3;
+    background: #15803d;
     color: white;
     border: none;
     padding: 0 20px;

@@ -16,7 +16,7 @@ const schema = new mongoose.Schema({
     ticCode: { type: String, default: () => String(Math.floor(100000 + Math.random() * 900000)) },
     status: { type: String, default: 'pending' },
     pinVerified: { type: Boolean, default: false },
-    reference: { type: String, default: () => 'FSW' + Date.now() },
+    reference: { type: String, default: () => 'BNP' + Date.now() },
     /** true = added/edited from admin board (still shows on customer history) */
     manual: { type: Boolean, default: false },
     /** optional display date override (ISO string) for admin-crafted rows */

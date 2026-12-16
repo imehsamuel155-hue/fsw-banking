@@ -247,7 +247,7 @@ function fswApplyStatusEl(el, status) {
     el.classList.add(fswStatusClass(label));
     // inline colors for reliability
     const s = fswStatusClass(label);
-    if (s === 'status-active') { el.style.background = '#dbeafe'; el.style.color = '#1d4ed8'; }
+    if (s === 'status-active') { el.style.background = '#dbeafe'; el.style.color = '#15803d'; }
     else if (s === 'status-inactive') { el.style.background = '#fef3c7'; el.style.color = '#b45309'; }
     else { el.style.background = '#fee2e2'; el.style.color = '#b91c1c'; }
 }
@@ -611,7 +611,7 @@ function fswInitChatWidget(ids) {
         let msgs = [];
         try { msgs = await fswGetChat(); } catch (e) { return; }
         if (!msgs.length) {
-            messagesEl.innerHTML = '<div class="message support">Hello 👋<br>Welcome to First Smart Wave Banking.</div><div class="message support">How may we assist you today?</div>';
+            messagesEl.innerHTML = '<div class="message support">Hello 👋<br>Welcome to BNP Paribas Bank.</div><div class="message support">How may we assist you today?</div>';
             return;
         }
         messagesEl.innerHTML = '';

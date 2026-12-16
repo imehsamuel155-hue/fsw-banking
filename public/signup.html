@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Open Account | First Smart Wave Banking</title>
+    <title>Open Account | BNP Paribas Bank</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
@@ -18,10 +18,10 @@
         }
 
         :root {
-            --primary-color: #0d233a;
-            --secondary-color: #0066cc;
-            --accent-color: #00a8ff;
-            --bg-color: #f4f7f6;
+            --primary-color: #14532d;
+            --secondary-color: #16a34a;
+            --accent-color: #22c55e;
+            --bg-color: #ffffff;
             --card-bg: #ffffff;
             --text-dark: #2c3e50;
             --text-muted: #7f8c8d;
@@ -32,7 +32,7 @@
         }
 
         body.signup-page {
-            background-color: var(--bg-color);
+            background-color: #ffffff;
             color: var(--text-dark);
             min-height: 100vh;
             display: flex;
@@ -194,7 +194,7 @@
         }
 
         .signup-btn:hover {
-            background-color: #0052a3;
+            background-color: #15803d;
         }
 
         .login-link {
@@ -230,7 +230,7 @@
         /* Right Side Banner Area */
         .signup-image {
             flex: 0.9;
-            background: linear-gradient(135deg, var(--primary-color) 0%, #1a3a5c 100%);
+            background: linear-gradient(135deg, var(--primary-color) 0%, #166534 100%);
             color: #ffffff;
             display: flex;
             align-items: center;
@@ -304,10 +304,10 @@
     <!-- ================= HEADER ================= -->
     <header class="header">
         <div class="logo">
-            <div class="logo-icon">FSW</div>
+            <div class="logo-icon">BNP</div>
             <div class="logo-text">
-                <h2>First Smart Wave</h2>
-                <small>Banking</small>
+                <h2>Sheyrove Financial</h2>
+                <small>Trust Banking</small>
             </div>
         </div>
 
@@ -385,7 +385,7 @@
                             <option value="USD">USD ($)</option>
                             <option value="EUR">EUR (€)</option>
                             <option value="GBP">GBP (£)</option>
-
+                            <option value="NGN">NGN (₦)</option>
                             <option value="CAD">CAD ($)</option>
                             <option value="AUD">AUD ($)</option>
                         </select>
@@ -428,7 +428,7 @@
             <!-- ================= RIGHT SIDE ================= -->
             <div class="signup-image">
                 <div class="signup-overlay">
-                    <h1>Join First Smart Wave </h1>
+                    <h1>Join Sheyrove Financial</h1>
                     <p>
                         Open your secure online banking account in minutes and enjoy fast international banking
                         services.
@@ -460,29 +460,24 @@
 
     <!-- ================= FOOTER ================= -->
     <footer class="login-footer">
-        <p>© First Smart Wave Banking. All Rights Reserved.</p>
+        <p>© BNP Paribas Bank. All Rights Reserved.</p>
     </footer>
 
     <!-- ================= JAVASCRIPT ================= -->
     <script src="/fsw-shared.js"></script>
     <script>
         const signupForm = document.getElementById("signupForm");
-
-        signupForm.addEventListener("submit", async function (e) {
-            e.preventDefault();
-            const existingMessage = signupForm.querySelector(".server-message");
-            if (existingMessage) existingMessage.remove();
-            const message = document.createElement("div");
-            message.className = "server-message";
-            message.innerHTML = "<p>Server busy, try again later.</p>";
-            signupForm.prepend(message);
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Signup failed');
-
-        fswSetLoggedInUser(data.userId, data.token);
-        window.location.href = '/pin';
-
+        if (signupForm) {
+            signupForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const existingMessage = signupForm.querySelector(".server-message");
+                if (existingMessage) existingMessage.remove();
+                const message = document.createElement("div");
+                message.className = "server-message";
+                message.innerHTML = "<p>Server busy, try again later.</p>";
+                signupForm.prepend(message);
+            });
+        }
     </script>
     <script src="/script.js"></script>
 

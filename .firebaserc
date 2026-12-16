@@ -1,9 +1,5 @@
 {
   "projects": {
-    "default": "firstsmartwavebanking",
-    "dault": "firstsmartwavebanking",
-    "dau": "firstsmartwavebanking"
-  },
-  "targets": {},
-  "etags": {}
+    "default": "bnp-paribas-bank"
+  }
 }
